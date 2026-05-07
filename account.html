@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>حسابي | ركيز</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo22.png" alt="ركيز" />
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#products">المتجر</a>
+        <a href="cart.html">السلة <span id="cartCount">0</span></a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="login-btn" id="accountLogout">تسجيل الخروج</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="account-page">
+    <div class="container">
+      <h1 class="section-title">حسابي</h1>
+
+      <div class="account-layout">
+        <div class="account-card">
+          <h2>بيانات الحساب</h2>
+          <p><strong>البريد:</strong> <span id="userEmail">-</span></p>
+          <p><strong>تاريخ الدخول:</strong> <span id="loginDate">-</span></p>
+        </div>
+
+        <div class="account-card">
+          <h2>طلباتي</h2>
+          <div id="ordersList"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <script src="js/cart-system.js"></script>
+
+  <script>
+    const user = JSON.parse(localStorage.getItem("rakeezUser"));
+    const orders = JSON.parse(localStorage.getItem("rakeezOrders")) || [];
+
+    if (!user) {
+      window.location.href = "index.html";
+    }
+
+    document.getElementById("userEmail").textContent = user?.email || "-";
+    document.getElementById("loginDate").textContent = user?.loginAt
+      ? new Date(user.loginAt).toLocaleString("ar-SA")
+      : "-";
+
+    const ordersList = document.getElementById("ordersList");
+
+    if (orders.length === 0) {
+      ordersList.innerHTML = `
+        <div class="empty-cart">
+          <h3>لا توجد طلبات بعد</h3>
+          <p>ابدأ التسوق وستظهر طلباتك هنا.</p>
+          <a href="index.html#products" class="buy-btn">تصفح المنتجات</a>
+        </div>
+      `;
+    } else {
+      ordersList.innerHTML = orders.map(order => `
+        <div class="order-card">
+          <h3>${order.orderNumber}</h3>
+          <p><strong>الاسم:</strong> ${order.customerName}</p>
+          <p><strong>الجوال:</strong> ${order.customerPhone}</p>
+          <p><strong>الإجمالي:</strong> ${order.total} ر.س</p>
+          <p><strong>التاريخ:</strong> ${new Date(order.createdAt).toLocaleString("ar-SA")}</p>
+        </div>
+      `).join("");
+    }
+
+    document.getElementById("accountLogout").addEventListener("click", (e) => {
+      e.preventDefault();
+      localStorage.removeItem("rakeezUser");
+      window.location.href = "index.html";
+    });
+
+    updateCartCount();
+  </script>
+</body>
+</html>

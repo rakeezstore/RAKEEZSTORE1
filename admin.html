@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>لوحة التحكم</title>
+</head>
+<body>
+
+<h2>📊 الإحصائيات</h2>
+
+<div id="stats"></div>
+
+<script type="module">
+import { db } from "./firebase-config.js";
+import {
+  collection,
+  getDocs
+} from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+async function loadStats() {
+  const visits = await getDocs(collection(db, "visits"));
+  const cart = await getDocs(collection(db, "cart"));
+  const orders = await getDocs(collection(db, "orders"));
+
+  document.getElementById("stats").innerHTML = `
+    <p>👁️ زيارات: ${visits.size}</p>
+    <p>🛒 إضافات للسلة: ${cart.size}</p>
+    <p>📦 طلبات: ${orders.size}</p>
+  `;
+}
+
+loadStats();
+</script>
+
+</body>
+</html>

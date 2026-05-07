@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التسويق الرقمي | ركيز</title>
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body data-category="منصات التواصل">
+  <div class="page-loader" id="pageLoader">
+  <div class="loader-box">
+
+    <div class="loader-logo">
+      <img src="../assets/images/logo22.png" alt="ركيز">
+    </div>
+
+    <h2 class="loader-title">ركيز</h2>
+
+    <div class="loader-progress">
+      <div class="loader-bar" id="loaderBar"></div>
+    </div>
+
+    <p class="loader-text" id="loaderText">جاري تحميل التجربة...</p>
+
+  </div>
+</div>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="../index.html" class="logo">
+        <img src="../assets/images/logo22.png" alt="شعار ركيز" />
+      </a>
+
+      <nav class="nav">
+        <a href="../index.html">الرئيسية</a>
+        <a href="../index.html#services">الخدمات</a>
+        <a href="../index.html#products">المتجر</a>
+        <a href="../index.html#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="../cart.html" class="cart-link">السلة <span id="cartCount">0</span></a>
+        <button class="search-btn" id="openSearch" type="button">بحث</button>
+        <a href="#" class="login-btn" id="openLogin">تسجيل الدخول</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-banner">
+      <img src="../assets/images/بانر4.png" alt="بنر التسويق الرقمي" />
+    </section>
+
+    <section class="section-page-products">
+      <div class="container">
+        <h2 class="section-title">منتجات التسويق الرقمي</h2>
+        <p class="section-subtitle">خدمات إنستغرام، تيك توك، و X لظهور أقوى.</p>
+        <div class="products-grid" id="categoryProducts"></div>
+      </div>
+    </section>
+
+    <section class="page-reviews">
+      <div class="container">
+        <h2 class="section-title">آراء العملاء</h2>
+        <div class="reviews-grid">
+          <div class="review-card"><div class="review-stars">★★★★★</div><p>الوصف صار مرتب واحترافي.</p><h4>عميل 1</h4></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p>الإعلان كان واضح وجذاب.</p><h4>عميل 2</h4></div>
+          <div class="review-card"><div class="review-stars">★★★★★</div><p>الشعار مناسب للمنصة جدًا.</p><h4>عميل 3</h4></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="../index.html" class="footer-logo">ركيز</a>
+          <p class="footer-text">حلول رقمية احترافية تساعدك على بناء حضور قوي ومميز.</p>
+        </div>
+        <div class="footer-links-group">
+          <h3>روابط مهمة</h3>
+          <a href="../index.html">الرئيسية</a>
+          <a href="../index.html#services">الخدمات</a>
+          <a href="../index.html#products">المنتجات</a>
+          <a href="../index.html#faq">الأسئلة الشائعة</a>
+        </div>
+        <div class="footer-links-group">
+          <h3>تواصل</h3>
+          <a href="#">واتساب</a>
+          <a href="#">إنستغرام</a>
+          <a href="#">البريد الإلكتروني</a>
+        </div>
+      </div>
+      <div class="footer-bottom"><p>© 2026 ركيز. جميع الحقوق محفوظة.</p></div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="ابحث هنا..." />
+      <button type="button" id="closeSearch">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-modal">
+      <button type="button" class="login-close" id="closeLogin">×</button>
+      <h2>تسجيل الدخول</h2>
+      <p>أدخل بياناتك للوصول إلى حسابك</p>
+      <form class="login-form">
+        <input type="email" placeholder="البريد الإلكتروني" required />
+        <input type="password" placeholder="كلمة المرور" required />
+        <button type="submit" class="login-submit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast">تمت إضافة المنتج للسلة</div>
+
+  <script type="module">
+    import { trackVisit } from "../js/tracker.js";
+    trackVisit();
+  </script>
+
+  <script src="../js/products-data.js"></script>
+  <script src="../js/category-page.js"></script>
+  <script src="../js/cart-system.js"></script>
+  <script src="../js/main.js"></script>
+</body>
+</html>

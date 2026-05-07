@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صفحة المنتج | ركيز</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <div class="top-bar">
+    <div class="top-bar-track">
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-content">
+
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo22.png" alt="ركيز" />
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#services">الخدمات</a>
+        <a href="index.html#products">المتجر</a>
+        <a href="index.html#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn">AR</button>
+        <button class="currency-btn">ر.س</button>
+
+        <a href="#" class="login-btn" id="openLogin">تسجيل الدخول</a>
+
+        <a href="cart.html" class="cart-link">
+          السلة
+          <span id="cartCount">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ===== PRODUCT ===== -->
+  <main>
+
+    <section class="product-details-page">
+      <div class="container">
+
+        <div class="product-breadcrumb">
+          <a href="index.html">الرئيسية</a>
+          <span>/</span>
+          <a href="index.html#products">المتجر</a>
+          <span>/</span>
+          <strong id="breadcrumbProductTitle">المنتج</strong>
+        </div>
+
+        <div class="product-details-layout">
+
+          <div class="product-gallery">
+            <div class="product-main-image">
+              <img id="productImage" src="assets/images/logo.png" alt="">
+            </div>
+
+            <div class="product-thumbs">
+              <img id="productThumb1" src="assets/images/logo.png">
+              <img id="productThumb2" src="assets/images/logo.png">
+              <img id="productThumb3" src="assets/images/logo.png">
+            </div>
+          </div>
+
+          <div class="product-info-panel">
+            <span class="product-status" id="productCategory">تصنيف</span>
+
+            <h1 id="productTitle">اسم المنتج</h1>
+
+            <p class="product-short-desc" id="productDesc"></p>
+
+            <div class="product-rating">
+              <span>★★★★★</span>
+              <small>تقييم 5.0</small>
+            </div>
+
+            <div class="product-price-box">
+              <span class="old-price" id="productOldPrice"></span>
+              <strong id="productPrice">0 ر.س</strong>
+            </div>
+
+            <div class="product-options-box" id="productOptionsBox">
+              <h3 id="productOptionsTitle"></h3>
+              <div id="productOptions" class="product-options"></div>
+            </div>
+
+
+            <div class="product-actions">
+              <button id="buyNowBtn" class="buy-now-btn">اشتر الآن</button>
+              <button id="addToCartBtn" class="add-cart-btn">أضف للسلة</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== DETAILS ===== -->
+    <section class="product-info-sections">
+      <div class="container">
+        <div class="product-info-grid">
+
+          <div class="product-description-box">
+            <h2>تفاصيل المنتج</h2>
+            <p id="productLongDesc"></p>
+
+            <h3>ماذا يشمل؟</h3>
+            <ul id="productIncludes"></ul>
+          </div>
+
+          <div class="product-extra-box">
+            <h2>معلومات</h2>
+
+            <div class="info-row">
+              <span>مدة التنفيذ</span>
+              <strong id="productDelivery">حسب الطلب</strong>
+            </div>
+
+            <div class="info-row">
+              <span>نوع الخدمة</span>
+              <strong id="productType">رقمية</strong>
+            </div>
+
+            <div class="info-row">
+              <span>الدعم</span>
+              <strong>متاح</strong>
+            </div>
+
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== REVIEWS ===== -->
+    <section class="product-reviews-section">
+      <div class="container">
+        <h2 class="section-title">آراء العملاء</h2>
+
+        <div class="product-reviews-grid">
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>منتج ممتاز وسريع.</p>
+            <h4>عميل</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>تجربة رائعة جدًا.</p>
+            <h4>عميل</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>أنصح فيه بقوة.</p>
+            <h4>عميل</h4>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== STICKY BUY ===== -->
+  <div class="sticky-buy-bar">
+    <div>
+      <strong id="stickyProductTitle">اسم المنتج</strong>
+      <span id="stickyProductPrice">0 ر.س</span>
+    </div>
+
+    <div class="sticky-actions">
+      <button id="stickyAddToCart">أضف</button>
+      <button id="stickyBuyNow">شراء</button>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="container">
+      <p>© 2026 ركيز</p>
+    </div>
+  </footer>
+
+  <!-- ===== SCRIPTS ===== -->
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/product.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

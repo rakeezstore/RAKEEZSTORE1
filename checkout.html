@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>إتمام الطلب | ركيز</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-track">
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo22.png" alt="ركيز" />
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#services">الخدمات</a>
+        <a href="index.html#products">المتجر</a>
+        <a href="index.html#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" type="button">AR</button>
+        <button class="currency-btn" type="button">ر.س</button>
+
+        <a href="cart.html" class="cart-link">
+          السلة
+          <span id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="checkout-page">
+    <div class="container">
+      <h1 class="section-title">إتمام الطلب</h1>
+      <p class="section-subtitle">راجع بياناتك وملخص طلبك قبل الإرسال</p>
+
+      <div class="checkout-layout">
+        <form class="checkout-form" id="checkoutForm">
+          <h2>بيانات العميل</h2>
+
+          <input type="text" id="customerName" placeholder="اسمك الكامل" required />
+          <input type="tel" id="customerPhone" placeholder="رقم الجوال" required />
+          <input type="email" id="customerEmail" placeholder="البريد الإلكتروني اختياري" />
+          <textarea id="notes" placeholder="اكتب ملاحظاتك أو تفاصيل طلبك هنا"></textarea>
+
+          <button type="submit" class="pay-btn">تأكيد الطلب عبر واتساب 🚀</button>
+        </form>
+
+        <aside class="checkout-summary">
+          <h2>ملخص الطلب</h2>
+
+          <div id="orderSummary"></div>
+
+          <div class="summary-line">
+            <span>عدد المنتجات</span>
+            <strong id="checkoutItemsCount">0</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>الإجمالي</span>
+            <strong><span id="totalPrice">0</span> ر.س</strong>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">تم إرسال طلبك 🚀</div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+
+  <script>
+    const orderSummary = document.getElementById("orderSummary");
+    const totalPrice = document.getElementById("totalPrice");
+    const checkoutItemsCount = document.getElementById("checkoutItemsCount");
+    const checkoutForm = document.getElementById("checkoutForm");
+
+    function getNumberPrice(price) {
+      return Number(String(price).replace(/[^\d.]/g, "")) || 0;
+    }
+
+    function renderCheckout() {
+      const cart = getCart();
+      orderSummary.innerHTML = "";
+
+      let total = 0;
+      let count = 0;
+
+      if (cart.length === 0) {
+        orderSummary.innerHTML = `
+          <div class="empty-cart">
+            <h2>السلة فارغة</h2>
+            <p>ارجع للمتجر وأضف منتجات قبل إتمام الطلب.</p>
+            <a href="index.html#products" class="buy-btn">تصفح المنتجات</a>
+          </div>
+        `;
+
+        totalPrice.textContent = "0";
+        checkoutItemsCount.textContent = "0";
+        return;
+      }
+
+      cart.forEach((item) => {
+        const product = products[item.id];
+        if (!product) return;
+
+        const price = getNumberPrice(product.price);
+        const itemTotal = price * item.quantity;
+
+        total += itemTotal;
+        count += item.quantity;
+
+        orderSummary.innerHTML += `
+          <div class="checkout-item">
+            <span>${product.title} × ${item.quantity}</span>
+            <strong>${itemTotal} ر.س</strong>
+          </div>
+        `;
+      });
+
+      totalPrice.textContent = total;
+      checkoutItemsCount.textContent = count;
+      updateCartCount();
+    }
+
+    checkoutForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("customerName").value.trim();
+      const phone = document.getElementById("customerPhone").value.trim();
+      const email = document.getElementById("customerEmail").value.trim();
+      const notes = document.getElementById("notes").value.trim();
+      const cart = getCart();
+
+      if (!name || name.length < 3) {
+        alert("اكتب اسمك بشكل صحيح");
+        return;
+      }
+
+      if (!phone || phone.length < 8) {
+        alert("اكتب رقم الجوال بشكل صحيح");
+        return;
+      }
+
+      if (cart.length === 0) {
+        alert("السلة فارغة");
+        return;
+      }
+
+      let total = 0;
+      const orderNumber = "RKZ-" + Date.now();
+
+      let message = `طلب جديد من متجر ركيز 🛒%0A`;
+      message += `رقم الطلب: ${orderNumber}%0A%0A`;
+      message += `👤 الاسم: ${name}%0A`;
+      message += `📱 الجوال: ${phone}%0A`;
+
+      if (email) {
+        message += `📧 البريد: ${email}%0A`;
+      }
+
+      message += `%0Aالمنتجات:%0A`;
+
+      cart.forEach((item) => {
+        const product = products[item.id];
+        if (!product) return;
+
+        const price = getNumberPrice(product.price);
+        const itemTotal = price * item.quantity;
+        total += itemTotal;
+
+        message += `%0A- ${product.title}`;
+        message += `%0Aالكمية: ${item.quantity}`;
+        message += `%0Aالسعر: ${itemTotal} ر.س%0A`;
+      });
+
+      message += `%0A💰 الإجمالي: ${total} ر.س%0A`;
+
+      if (notes) {
+        message += `%0A📝 ملاحظات: ${notes}`;
+      }
+
+      const orderData = {
+        orderNumber,
+        customerName: name,
+        customerPhone: phone,
+        customerEmail: email,
+        total,
+        createdAt: new Date().toISOString()
+      };
+
+      localStorage.setItem("lastOrder", JSON.stringify(orderData));
+
+      const oldOrders = JSON.parse(localStorage.getItem("rakeezOrders")) || [];
+      oldOrders.unshift(orderData);
+      localStorage.setItem("rakeezOrders", JSON.stringify(oldOrders));
+
+      localStorage.removeItem("rakeezCart");
+      updateCartCount();
+
+      const phoneNumber = "966508849485";
+      window.open(`https://wa.me/${phoneNumber}?text=${message}`, "_blank");
+
+      setTimeout(() => {
+        window.location.href = "success.html";
+      }, 700);
+    });
+
+    renderCheckout();
+  </script>
+
+  <script src="js/main.js"></script>
+
+  <script type="module">
+    import { trackVisit } from "./js/tracker.js";
+    trackVisit();
+  </script>
+
+</body>
+</html>

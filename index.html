@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ركيز | متجر رقمي</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+  <div class="page-loader" id="pageLoader">
+    <div class="loader-box">
+      <div class="loader-logo">
+        <img src="assets/images/logo22.png" alt="ركيز">
+      </div>
+
+      <h2 class="loader-title">ركيز</h2>
+
+      <div class="loader-progress">
+        <div class="loader-bar" id="loaderBar"></div>
+      </div>
+
+      <p class="loader-text" id="loaderText">جاري تحميل التجربة...</p>
+    </div>
+  </div>
+
+  <div class="parallax-bg"></div>
+
+  <div class="top-bar">
+    <div class="top-bar-track">
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-content">
+
+      <a href="index.html" class="logo">
+        <img src="./assets/images/logo22.png" alt="شعار ركيز">
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="#services">الخدمات</a>
+        <a href="#products">المتجر</a>
+        <a href="#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="lang-btn" type="button">AR</button>
+        <button class="currency-btn" type="button">ر.س</button>
+
+        <a href="#" class="login-btn" id="openLogin">تسجيل الدخول</a>
+
+        <a href="cart.html" class="cart-link">
+          السلة
+          <span id="cartCount">0</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero-banner">
+      <img src="assets/images/baner1.png" alt="بنر ركيز" />
+    </section>
+
+
+    <section class="services" id="services">
+      <div class="container">
+        <h2 class="section-title">خدماتنا</h2>
+        <p class="section-subtitle">نقدم حلول رقمية تساعدك على النجاح</p>
+
+        <div class="services-grid">
+          <div class="service-card">
+            <h3>تصميم المواقع</h3>
+            <p>نصمم مواقع احترافية سريعة ومتجاوبة مع جميع الأجهزة.</p>
+          </div>
+
+          <div class="service-card">
+            <h3>التسويق الرقمي</h3>
+            <p>نساعدك على الوصول لعملائك وزيادة مبيعاتك.</p>
+          </div>
+
+          <div class="service-card">
+            <h3>إدارة المتاجر</h3>
+            <p>نقوم بإدارة متجرك بشكل كامل وتحسين الأداء.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+<section class="image-banner">
+  <img src="assets/images/baneer3.png" alt="Banner">
+</section>
+    
+    <section class="showcase-slider">
+      <div class="container">
+        <div class="showcase-wrapper" id="showcaseWrapper">
+
+          <a href="pages/consulting.html" class="showcase-card">
+            <h3>الملفات الرقمية</h3>
+            <p>رسم خارطة الطريق لمشروعك الرقمي لضمان النجاح والاستدامة.</p>
+          </a>
+
+          <a href="pages/branding.html" class="showcase-card">
+            <h3>الهوية البصرية</h3>
+            <p>تصميم الهويات البصرية، الشعارات، تنسيق الألوان، وصناعة المظهر الاحترافي للمتاجر والبراندات.</p>
+          </a>
+
+          <a href="pages/visual-content.html" class="showcase-card">
+            <h3>المحتوى المرئي</h3>
+            <p>إنتاج وتحرير المقاطع المرئية والمحتوى الإبداعي المخصص لمنصات التواصل.</p>
+          </a>
+
+          <a href="pages/marketing.html" class="showcase-card">
+            <h3>منصات التواصل</h3>
+            <p>إدارة حملات إعلانية ذكية تستهدف العميل المثالي لمشروعك بدقة.</p>
+          </a>
+
+          <a href="pages/" class="showcase-card">
+            <h3>الاشتراكات الرقمية</h3>
+            <p>توفير الأدوات والخدمات التقنية التي تساعد الأفراد والمتاجر على تطوير أعمالهم.</p>
+          </a>
+
+        </div>
+
+        <div class="showcase-controls">
+          <button type="button" id="showPrev">السابق</button>
+          <button type="button" id="showNext">التالي</button>
+        </div>
+      </div>
+    </section>
+
+<section class="image-banner">
+  <img src="assets/images/baneer4.png" alt="Banner">
+</section>
+
+    <section class="products" id="products">
+      <div class="container">
+        <h2 class="section-title">منتجاتنا</h2>
+        <p class="section-subtitle">ابحث أو اختر التصنيف المناسب لك</p>
+
+        <div class="store-tools">
+          <input type="text" id="productSearch" placeholder="ابحث عن منتج..." />
+
+          <div class="products-filter">
+            
+            <button data-category="الهوية البصرية">الهوية البصرية</button>
+            <button data-category="المحتوى المرئي">المحتوى المرئي</button>
+            <button data-category="منصات التواصل">منصات التواصل</button>
+            <button data-category="ملفات رقمية">ملفات رقمية</button>
+            <button data-category="الاشتراكات الرقمية">الاشتراكات الرقمية</button>
+          </div>
+        </div>
+
+        <div class="products-grid" id="productsGrid"></div>
+      </div>
+    </section>
+
+    <section class="works-section">
+      <div class="container">
+        <h2 class="section-title">أعمالنا</h2>
+        <p class="section-subtitle">نماذج من أعمالنا المختارة</p>
+
+        <div class="works-slider">
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work1.png" alt="عمل 1">
+            <img class="hover-img" src="assets/images/work1-hover.png" alt="عمل 1">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work2.png" alt="عمل 2">
+            <img class="hover-img" src="assets/images/work2-hover.png" alt="عمل 2">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work3.png" alt="عمل 3">
+            <img class="hover-img" src="assets/images/work3-hover.png" alt="عمل 3">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work4.png" alt="عمل 4">
+            <img class="hover-img" src="assets/images/work4-hover.png" alt="عمل 4">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work5.png" alt="عمل 5">
+            <img class="hover-img" src="assets/images/work5-hover.png" alt="عمل 5">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work6.png" alt="عمل 6">
+            <img class="hover-img" src="assets/images/work6-hover.png" alt="عمل 6">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work7.png" alt="عمل 7">
+            <img class="hover-img" src="assets/images/work7-hover.png" alt="عمل 7">
+          </div>
+
+          <div class="work-box">
+            <img class="main-img" src="assets/images/work8.png" alt="عمل 8">
+            <img class="hover-img" src="assets/images/work8-hover.png" alt="عمل 8">
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-section">
+      <div class="container">
+        <h2 class="section-title">ليش تختار ركيز؟</h2>
+        <p class="section-subtitle">نقدم لك تجربة احترافية تركز على الجودة والنتيجة</p>
+
+        <div class="trust-grid">
+          <div class="trust-card">
+            <div class="trust-icon">⚡</div>
+            <h3>تنفيذ سريع</h3>
+            <p>تسليم الطلبات في وقت قياسي بدون تأخير</p>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon">🎯</div>
+            <h3>نتائج احترافية</h3>
+            <p>تصاميم مدروسة تناسب مشروعك وتزيد من قيمته</p>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon">💬</div>
+            <h3>دعم مباشر</h3>
+            <p>تواصل سريع مع العميل وتعديلات حسب طلبك</p>
+          </div>
+
+          <div class="trust-card">
+            <div class="trust-icon">🔒</div>
+            <h3>موثوقية عالية</h3>
+            <p>تعامل آمن وشفاف من بداية الطلب حتى التسليم</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq fade-up" id="faq">
+      <div class="container">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <p class="section-subtitle">إجابات واضحة على أكثر الأسئلة تكرارًا</p>
+
+        <div class="faq-list">
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>كم مدة تنفيذ المشروع؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>تختلف مدة تنفيذ المشروع حسب تفاصيل الطلب، ويتم تحديدها بشكل دقيق بالاتفاق بين المصمم والعميل قبل بدء العمل.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل يمكن طلب تصميم مخصص؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نعم، نوفر خدمة تصميم مخصص بالكامل بما يتناسب مع احتياجك، دون قيود محددة.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل يمكن التعديل على المشروع بعد التسليم؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>بالتأكيد، نقدم ضمان لمدة شهر كامل بعد التسليم، يمكنك خلاله طلب التعديلات التي تحتاجها.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>كيف يتم الدفع؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نوفر لك مجموعة متنوعة من طرق الدفع لتسهيل عملية الشراء بكل مرونة.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل الأسعار ثابتة؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>الأسعار الأساسية ثابتة، وقد تختلف حسب الإضافات أو التعديلات الخاصة المطلوبة.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>كيف يتم تسليم الملفات؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>يتم تسليم جميع الملفات عبر البريد الإلكتروني بأعلى جودة ممكنة وبالصيغ المتفق عليها.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل يمكن طلب تعديلات قبل بدء التنفيذ؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نعم، يمكنك مناقشة جميع التفاصيل والتعديلات المطلوبة قبل بدء العمل لضمان تنفيذ التصميم بالشكل المطلوب.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل تشمل الخدمة دعم فني بعد انتهاء الضمان؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نعم، يمكن طلب دعم إضافي بعد انتهاء فترة الضمان مقابل رسوم رمزية.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل يمكن طلب تسليم سريع؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>نعم، نوفر خدمة التسليم السريع مقابل رسوم إضافية حسب نوع المشروع.</p>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>هل يمكن استرجاع المبلغ بعد بدء التنفيذ؟</span>
+              <span class="faq-icon">+</span>
+            </button>
+            <div class="faq-answer">
+              <p>بعد بدء العمل لا يمكن استرجاع المبلغ، حيث يتم تخصيص الوقت والجهد لتنفيذ الطلب.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+<section class="image-banner">
+  <img src="assets/images/baneer5.png" alt="Banner">
+</section>
+
+    <section class="client-reviews">
+      <div class="container">
+       
+
+        <div class="reviews-slider">
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>تعامل احترافي وسرعة في التنفيذ، النتيجة كانت ممتازة.</p>
+            <h4>محمد</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>فهموا فكرتي من أول مرة وطلع العمل مرتب جدًا.</p>
+            <h4>سارة</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>التصميم كان أجمل من المتوقع، شكرًا ركيز.</p>
+            <h4>عبدالله</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>خدمة واضحة وسهلة والتسليم كان في الوقت.</p>
+            <h4>نورة</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>أنصح فيهم لأي شخص يبغى شغل مرتب.</p>
+            <h4>خالد</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>جودة عالية وتواصل ممتاز من البداية للنهاية.</p>
+            <h4>ريم</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>النتيجة أعطت مشروعي شكل احترافي.</p>
+            <h4>فيصل</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>الدعم بعد التسليم ممتاز والتعديلات سريعة.</p>
+            <h4>هند</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>تجربة مريحة وواضحة، ما قصّروا.</p>
+            <h4>تركي</h4>
+          </div>
+
+          <div class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>أفضل من المتوقع، شغل نظيف واحترافي.</p>
+            <h4>لين</h4>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">ركيز</a>
+          <p class="footer-text">
+            حلول رقمية احترافية تساعدك على بناء حضور قوي، أنيق، ومناسب لهوية مشروعك.
+          </p>
+        </div>
+
+        <div class="footer-links-group">
+          <h3>روابط مهمة</h3>
+          <a href="index.html">الرئيسية</a>
+          <a href="#services">الخدمات</a>
+          <a href="#products">المنتجات</a>
+          <a href="#faq">الأسئلة الشائعة</a>
+        </div>
+
+        <div class="footer-links-group">
+          <h3>تواصل</h3>
+          <a href="#">واتساب</a>
+          <a href="#">إنستغرام</a>
+          <a href="#">البريد الإلكتروني</a>
+          <a href="#">الدعم الفني</a>
+        </div>
+
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 ركيز. جميع الحقوق محفوظة.</p>
+      </div>
+    </div>
+  </footer>
+
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-box">
+      <input type="text" placeholder="ابحث هنا..." />
+      <button type="button" id="closeSearch">إغلاق</button>
+    </div>
+  </div>
+
+  <div class="login-overlay" id="loginOverlay">
+    <div class="login-modal">
+      <button type="button" class="login-close" id="closeLogin">×</button>
+
+      <h2>تسجيل الدخول</h2>
+      <p>أدخل بياناتك للوصول إلى حسابك</p>
+
+      <form class="login-form">
+        <input type="email" placeholder="البريد الإلكتروني" required />
+        <input type="password" placeholder="كلمة المرور" required />
+        <button type="submit" class="login-submit">دخول</button>
+      </form>
+    </div>
+  </div>
+
+  <a href="https://wa.me/9665XXXXXXXX" class="whatsapp-btn" target="_blank">💬</a>
+
+  <div class="toast" id="toast">تمت إضافة المنتج للسلة</div>
+
+  <script type="module">
+    import { trackVisit } from "./tracker.js";
+    trackVisit();
+  </script>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/cart-system.js"></script>
+  <script src="js/main.js"></script>
+
+</body>
+</html>

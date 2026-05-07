@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>السلة | ركيز</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+
+<body>
+
+  <div class="top-bar">
+    <div class="top-bar-track">
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+      <span>نبني هويتك ونصنع حضورك</span>
+      <span>نحول أفكارك إلى مشاهد</span>
+      <span>نرسم خطتك ونبني أساسك</span>
+    </div>
+  </div>
+
+  <header class="header">
+    <div class="container header-content">
+      <a href="index.html" class="logo">
+        <img src="assets/images/logo22.png" alt="ركيز" />
+      </a>
+
+      <nav class="nav">
+        <a href="index.html">الرئيسية</a>
+        <a href="index.html#services">الخدمات</a>
+        <a href="index.html#products">المتجر</a>
+        <a href="index.html#faq">الأسئلة الشائعة</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#" class="login-btn" id="openLogin">تسجيل الدخول</a>
+        <a href="cart.html" class="cart-link">
+          السلة
+          <span id="cartCount">0</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="cart-page">
+    <div class="container">
+
+      <div class="cart-hero">
+        <span>🛒</span>
+        <h1 class="section-title">سلة المشتريات</h1>
+        <p>راجع منتجاتك قبل إتمام الطلب</p>
+      </div>
+
+      <div class="cart-layout">
+
+        <section class="cart-list" id="cartList"></section>
+
+        <aside class="cart-summary-box">
+          <h2>ملخص الطلب</h2>
+
+          <div class="summary-line">
+            <span>عدد المنتجات</span>
+            <strong id="summaryCount">0</strong>
+          </div>
+
+          <div class="summary-line">
+            <span>الإجمالي</span>
+            <strong><span id="summaryTotal">0</span> ر.س</strong>
+          </div>
+
+          <div class="summary-note">
+            الدفع الحقيقي والخصومات يتم ربطها لاحقًا حسب طريقة الدفع.
+          </div>
+
+          <a href="checkout.html" class="cart-checkout-btn">إتمام الطلب</a>
+          <a href="index.html#products" class="continue-shopping">متابعة التسوق</a>
+        </aside>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="toast" class="toast">تم تحديث السلة</div>
+
+  <script src="js/products-data.js"></script>
+  <script src="js/cart-system.js"></script>
+
+  <script>
+    const cartList = document.getElementById("cartList");
+    const summaryCount = document.getElementById("summaryCount");
+    const summaryTotal = document.getElementById("summaryTotal");
+
+    function priceToNumber(price) {
+      return Number(String(price).replace(/[^\d.]/g, "")) || 0;
+    }
+
+    function renderCartPage() {
+      const cart = getCart();
+      cartList.innerHTML = "";
+
+      let total = 0;
+      let count = 0;
+
+      if (!cart.length) {
+        cartList.innerHTML = `
+          <div class="empty-cart">
+            <h2>السلة فارغة</h2>
+            <p>لم تضف أي منتجات حتى الآن.</p>
+            <a href="index.html#products" class="buy-btn">تصفح المنتجات</a>
+          </div>
+        `;
+
+        summaryCount.textContent = "0";
+        summaryTotal.textContent = "0";
+        updateCartCount();
+        return;
+      }
+
+      cart.forEach((item) => {
+        const product = products[item.id];
+        if (!product) return;
+
+        const price = priceToNumber(product.price);
+        const itemTotal = price * item.quantity;
+
+        total += itemTotal;
+        count += item.quantity;
+
+        const card = document.createElement("div");
+        card.className = "cart-product-card";
+
+        card.innerHTML = `
+          <div class="cart-product-image">
+            <img src="${product.image}" alt="${product.title}">
+          </div>
+
+          <div class="cart-product-info">
+            <span>${product.category || "منتج رقمي"}</span>
+            <h3>${product.title}</h3>
+            <p>${product.description || ""}</p>
+          </div>
+
+          <div class="cart-product-controls">
+            <div class="quantity-control">
+              <button type="button" data-action="plus" data-id="${item.id}">+</button>
+              <strong>${item.quantity}</strong>
+              <button type="button" data-action="minus" data-id="${item.id}">-</button>
+            </div>
+
+            <strong class="cart-product-price">${itemTotal} ر.س</strong>
+            <button type="button" class="remove-cart-item" data-action="remove" data-id="${item.id}">حذف</button>
+          </div>
+        `;
+
+        cartList.appendChild(card);
+      });
+
+      summaryCount.textContent = count;
+      summaryTotal.textContent = total;
+      updateCartCount();
+    }
+
+    cartList.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn) return;
+
+      const action = btn.dataset.action;
+      const id = btn.dataset.id;
+
+      let cart = getCart();
+      const item = cart.find((p) => p.id === id);
+
+      if (!item) return;
+
+      if (action === "plus") {
+        item.quantity += 1;
+      }
+
+      if (action === "minus") {
+        item.quantity -= 1;
+        if (item.quantity <= 0) {
+          cart = cart.filter((p) => p.id !== id);
+        }
+      }
+
+      if (action === "remove") {
+        cart = cart.filter((p) => p.id !== id);
+      }
+
+      saveCart(cart);
+      renderCartPage();
+    });
+
+    renderCartPage();
+  </script>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
